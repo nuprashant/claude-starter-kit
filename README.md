@@ -8,7 +8,7 @@ A small Claude Code setup to copy into your own project: project rules, permissi
 
 - `CLAUDE.md`: project notes and rules Claude reads at the start of every session.
 - `.claude/settings.json`: what Claude may run, what it may not, and when the hooks run.
-- `.claude/hooks/block-env.sh`: blocks file and shell tool calls that name `.env`.
+- `.claude/hooks/block-env.sh`: blocks file and shell tool calls that name `.env`, `.env.local` and similar files.
 - `.claude/hooks/format.sh`: formats each file Claude edits (Ruff for Python, Prettier for JS, TS and JSON).
 - `.claude/skills/commit-msg/SKILL.md`: `/commit-msg` drafts a commit message from staged changes.
 - `.claude/skills/explain-for-client/SKILL.md`: `/explain-for-client` turns a diff into a plain-English note.
@@ -28,7 +28,7 @@ A small Claude Code setup to copy into your own project: project rules, permissi
    ```sh
    git clone https://github.com/nuprashant/claude-starter-kit.git
    ```
-2. Install [Claude Code](https://code.claude.com/docs) and `jq`. Add `ruff` for Python formatting, or Node.js for Prettier. **Without `jq`, the `.env` hook blocks nothing.**
+2. Install [Claude Code](https://code.claude.com/docs) and `jq`. Add `ruff` for Python formatting, or Node.js for Prettier. **Without `jq`, the `.env` hook blocks every file and shell call, so nothing slips through.**
 3. From the cloned `claude-starter-kit` folder, copy the kit into your project. This overwrites files with the same names, so if you already have a `CLAUDE.md` or `.claude/settings.json`, merge those by hand instead.
    ```sh
    cp -R .claude CLAUDE.md /path/to/your-project/
